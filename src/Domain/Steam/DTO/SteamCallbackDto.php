@@ -2,6 +2,7 @@
 
 namespace App\Domain\Steam\DTO;
 
+use App\Domain\Steam\DTO\SteamAssert;
 use Symfony\Component\Validator\Constraints as Assert;
 
 class SteamCallbackDto
@@ -26,7 +27,7 @@ class SteamCallbackDto
         public string $openid_identity,
 
         #[Assert\NotBlank]
-//        #[SteamAssert\MatchesLoginCallbackRoute]
+        #[SteamAssert\MatchesLoginCallbackRoute]
         public string $openid_return_to,
 
         #[Assert\NotBlank]

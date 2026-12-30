@@ -12,3 +12,8 @@
 /assets/vendor/
 node_modules/
 ###< symfony/asset-mapper ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###

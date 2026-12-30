@@ -18,7 +18,7 @@ class SteamController extends AbstractController
 {
     #[Route(path: '/callback')]
     public function callback(
-        #[MapQueryString] SteamCallbackDto $callback,
+        #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] SteamCallbackDto $callback,
         EventDispatcherInterface $eventDispatcher,
         UrlGeneratorInterface $urlGenerator,
     ): Response {
@@ -29,6 +29,8 @@ class SteamController extends AbstractController
                 'error',
                 'Steam account could not be linked!'
             );
+
+            return new RedirectResponse($urlGenerator->generate('app_home'));
         }
         $this->addFlash(
             'notice',

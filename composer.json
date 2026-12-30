@@ -86,6 +86,9 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "phpunit/phpunit": "^13.0",
+        "symfony/browser-kit": "8.2.*",
+        "symfony/css-selector": "8.2.*",
         "symfony/debug-bundle": "8.2.*",
         "symfony/maker-bundle": "^1.52",
         "symfony/stopwatch": "8.2.*",
