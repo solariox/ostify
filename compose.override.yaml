@@ -7,6 +7,7 @@ services:
     volumes:
       - ./:/app
       - ./frankenphp/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frankenphp/front.dev.Caddyfile:/etc/caddy/front.dev.Caddyfile:ro
       - ./frankenphp/conf.d/app.dev.ini:/usr/local/etc/php/conf.d/app.dev.ini:ro
       # If you develop on Mac or Windows you can remove the vendor/ directory
       #  from the bind-mount for better performance by enabling the next line:
@@ -29,15 +30,19 @@ services:
       - "5432"
   ###< doctrine/doctrine-bundle ###
 
-# Used for building the assets
-  
+  # Vite dev server of the React app, reached through Caddy on https://localhost
   node:
     image: node:lts-alpine
-    tty: true
     working_dir: /app
-    depends_on:
-      - php
+    command: sh -c "npm install && npm run dev"
     volumes:
-      - ./:/app
-    environment:
-      NODE_ENV: development
+      - ./front:/app
+      # Kept apart from the host: some packages ship binaries built for one system only
+      - front_node_modules:/app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
+      interval: 5s
+      start_period: 120s
+
+volumes:
+  front_node_modules:

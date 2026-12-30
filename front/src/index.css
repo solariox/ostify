@@ -1,0 +1,119 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #5a6dad url('./assets/doge.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body {
+  margin: 20px;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 8px;
+  background-color: rgb(45 56 98 / 0.92);
+  box-shadow: 0 5px 15px rgb(0 0 0 / 0.5);
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: #cfe0ff;
+}
+
+button,
+.button {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: #232c50;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 2px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.player img {
+  border-radius: 6px;
+}
+
+.player a {
+  margin-left: auto;
+}
+
+.games {
+  display: grid;
+  gap: 16px;
+}
+
+.game {
+  padding: 16px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.game p,
+.game ul {
+  margin: 8px 0 0;
+}
+
+.game ul {
+  padding: 0;
+  list-style: none;
+}
+
+.game li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 6px 0;
+}
+
+.game li span {
+  flex: 1 1 240px;
+}
+
+.error {
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #7a1f2b;
+}
+
+.error p {
+  margin: 0 0 12px;
+}

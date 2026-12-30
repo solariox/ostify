@@ -20,12 +20,16 @@ I admit this is a bit overkill for a small project like this, but it's a good op
 - `Domain` holds the business rules, in plain PHP: what a game and an album are, and which album is the soundtrack of which game (`SoundtrackMatcher`).
 - `Application` holds the use cases (`FindSoundtracksForPlayer`) and the ports they need (`GameLibrary`, `AlbumCatalog`, `PlayerDirectory`).
 - `Infrastructure` implements the ports with Steam and Spotify, and holds the Steam login, the migrations and the fixtures.
-- `Http` holds thin controllers that call the use cases.
+- `Http` holds thin controllers that call the use cases and answer in JSON.
+- `front/` holds the user interface: a React app built with Vite. It only talks to Symfony through `/api`.
 
 Dependencies only point inwards, which `tests/Unit/ArchitectureTest.php` checks.
 One accepted exception: `Domain/Auth/User` is both the Doctrine entity and the Symfony user.
 
-Run the tests with `docker compose exec php vendor/bin/phpunit`.
+Caddy serves both sides on https://localhost: Symfony answers `/api`, `/steam` and `/logout`, React gets the rest.
+They share the same origin, so the session cookie is enough and there is no CORS to configure.
+
+Run the tests with `docker compose exec php vendor/bin/phpunit` and `docker compose exec node npm test`.
 
 ## steps of development (not in order)
 # 1 - Initial POC

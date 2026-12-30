@@ -43,19 +43,15 @@ final class SteamLoginTest extends WebTestCase
         self::assertSame(self::STEAM_ID, $this->loggedInSteamId());
     }
 
-    public function testLoginRefusedBySteamOnlyShowsAnError(): void
+    public function testLoginRefusedBySteamGoesBackToTheLoginPage(): void
     {
         FakeExternalApis::$steamConfirmsLogin = false;
 
         $this->returnFromSteam();
 
-        self::assertResponseRedirects('/');
+        self::assertResponseRedirects('/login?error=steam');
         UserFactory::assert()->empty();
         self::assertNull($this->loggedInSteamId());
-        self::assertSame(
-            ['error' => ['Steam account could not be linked!']],
-            $this->client->getRequest()->getSession()->getFlashBag()->peekAll(),
-        );
     }
 
     #[DataProvider('foreignReturnUrls')]
@@ -75,12 +71,24 @@ final class SteamLoginTest extends WebTestCase
         yield 'another path' => ['http://localhost/other'];
     }
 
-    public function testLoginPageOffersSteam(): void
+    public function testLoginSendsToSteamWithOurCallbackUrl(): void
     {
-        $this->client->request('GET', '/login');
+        $this->client->request('GET', '/steam/login');
 
-        self::assertResponseIsSuccessful();
-        self::assertSelectorExists('form[action="https://steamcommunity.com/openid/login"]');
+        $location = $this->client->getResponse()->headers->get('Location');
+        self::assertStringStartsWith('https://steamcommunity.com/openid/login?', $location);
+        parse_str(parse_url($location, PHP_URL_QUERY), $query);
+        self::assertSame('http://localhost/steam/callback', $query['openid_return_to']);
+    }
+
+    public function testLogout(): void
+    {
+        $this->client->loginUser(UserFactory::createOne());
+
+        $this->client->request('GET', '/logout');
+
+        self::assertResponseRedirects();
+        self::assertNull($this->loggedInSteamId());
     }
 
     private function returnFromSteam(array $overrides = []): void
