@@ -1,8 +1,9 @@
-import { Navigate, Outlet } from 'react-router'
+import { Navigate, NavLink, Outlet } from 'react-router'
 import { ApiError } from '../api/client'
 import { usePlayer } from '../api/player'
 import { ErrorMessage } from './ErrorMessage'
 import { PlayerHeader } from './PlayerHeader'
+import { SpotifyAccount } from './SpotifyAccount'
 
 /** Shows the nested route to logged-in players, and sends the others to the login page. */
 export function RequirePlayer() {
@@ -27,7 +28,12 @@ export function RequirePlayer() {
   return (
     <main>
       <PlayerHeader player={player} />
-      <Outlet />
+      <SpotifyAccount linked={player.spotifyLinked} />
+      <nav>
+        <NavLink to="/">My games</NavLink>
+        <NavLink to="/discover">Games to discover</NavLink>
+      </nav>
+      <Outlet context={player} />
     </main>
   )
 }

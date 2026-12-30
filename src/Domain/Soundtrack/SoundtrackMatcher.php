@@ -10,6 +10,7 @@ namespace App\Domain\Soundtrack;
 final class SoundtrackMatcher
 {
     private const SOUNDTRACK_WORDS = '/\b(ost|soundtracks?|score|bande originale)\b/u';
+    private const SCREEN_WORDS = '/\b(motion picture|film|movie|television|tv|series|season|musical|broadway|netflix)\b/u';
     private const SEQUEL_NUMBER = '(?:\d+|ii|iii|iv|v|vi|vii|viii|ix|x)';
 
     /**
@@ -27,6 +28,36 @@ final class SoundtrackMatcher
         }
 
         return $matching;
+    }
+
+    /**
+     * @param iterable<Album> $albums
+     *
+     * @return list<Album> the albums that look like the soundtrack of a game, whichever it is
+     */
+    public function soundtracksAmong(iterable $albums): array
+    {
+        $soundtracks = [];
+        foreach ($albums as $album) {
+            $title = $this->normalize($album->name);
+            if (preg_match(self::SOUNDTRACK_WORDS, $title) && !preg_match(self::SCREEN_WORDS, $title)) {
+                $soundtracks[] = $album;
+            }
+        }
+
+        return $soundtracks;
+    }
+
+    /**
+     * "Hades (Original Soundtrack)" gives "Hades".
+     */
+    public function guessGameName(Album $album): string
+    {
+        $word = '(?:ost|soundtracks?|score|bande originale)';
+        $name = preg_replace('/\s*[(\[][^)\]]*\b'.$word.'\b[^)\]]*[)\]].*$/iu', '', $album->name);
+        $name = preg_replace('/[\s:|,–—-]*\b(?:(?:the|official|original|complete|video|game)\s+)*'.$word.'\b.*$/iu', '', $name);
+
+        return '' === trim($name) ? $album->name : trim($name);
     }
 
     private function isSoundtrackOf(Game $game, Album $album): bool

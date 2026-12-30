@@ -2,71 +2,93 @@
 
 namespace App\Tests\Unit\Application;
 
-use App\Application\Soundtrack\AlbumCatalog;
+use App\Application\Soundtrack\AlbumMatch;
 use App\Application\Soundtrack\FindSoundtracksForPlayer;
-use App\Application\Soundtrack\GameLibrary;
 use App\Application\Soundtrack\GameSoundtracks;
+use App\Application\Soundtrack\SoundtrackPage;
 use App\Domain\Soundtrack\Album;
 use App\Domain\Soundtrack\Game;
+use App\Domain\Soundtrack\ListeningProfile;
 use App\Domain\Soundtrack\SoundtrackMatcher;
+use App\Domain\Soundtrack\SoundtrackStatus;
+use App\Tests\Support\InMemoryMusic;
 use PHPUnit\Framework\TestCase;
 
 final class FindSoundtracksForPlayerTest extends TestCase
 {
-    public function testItGivesTheSoundtracksOfEachGame(): void
+    public function testItCrossesTheGamesWithTheMusicOfThePlayer(): void
     {
-        $celeste = new Game('Celeste');
-        $rust = new Game('Rust');
-        $soundtrack = new Album('Celeste (Original Soundtrack)', 'https://example.com/1', 'spotify:album:1');
-        $other = new Album('Celeste', 'https://example.com/2', 'spotify:album:2');
-
-        $find = $this->useCase([$celeste, $rust], ['Celeste soundtrack' => [$other, $soundtrack]]);
-
-        self::assertEquals(
-            [new GameSoundtracks($celeste, [$soundtrack]), new GameSoundtracks($rust, [])],
-            $find('player'),
+        $hades = new Game('1', 'Hades', 500);
+        $celeste = new Game('2', 'Celeste', 100);
+        $portal = new Game('3', 'Portal', 50);
+        $rust = new Game('4', 'Rust', 10);
+        $hadesOst = self::album('hades', 'Hades OST');
+        $celesteOst = self::album('celeste', 'Celeste OST');
+        $portalOst = self::album('portal', 'Portal OST');
+        $music = new InMemoryMusic(
+            [$rust, $portal, $celeste, $hades],
+            [$hadesOst, $celesteOst, $portalOst],
+            new ListeningProfile(saved: [$hadesOst], listened: [$hadesOst, $celesteOst]),
         );
+
+        self::assertEquals(new SoundtrackPage([
+            // Listened to but not saved: comes first, even if another game was played more
+            new GameSoundtracks($celeste, SoundtrackStatus::Listened, [new AlbumMatch($celesteOst, listened: true)]),
+            new GameSoundtracks($hades, SoundtrackStatus::InLibrary, [new AlbumMatch($hadesOst, saved: true, listened: true)]),
+            new GameSoundtracks($portal, SoundtrackStatus::Missing, [new AlbumMatch($portalOst)]),
+            new GameSoundtracks($rust, SoundtrackStatus::NotFound, []),
+        ], 4, null), self::find($music));
+        self::assertNotContains('Hades soundtrack', $music->searches);
     }
 
-    public function testItLimitsTheNumberOfGames(): void
+    public function testItWorksWithoutALinkedMusicAccount(): void
     {
-        $find = $this->useCase([new Game('A'), new Game('B'), new Game('C')], []);
+        $page = self::find(new InMemoryMusic([new Game('1', 'Celeste', 10)], [self::album('celeste', 'Celeste OST')]));
 
-        self::assertCount(2, $find('player', maxGames: 2));
+        self::assertSame(SoundtrackStatus::Missing, $page->items[0]->status);
     }
 
-    public function testAnEmptyLibraryGivesNothing(): void
+    public function testItIgnoresTheGamesNeverPlayedUnlessThePlayerListensToThem(): void
     {
-        self::assertSame([], $this->useCase([], [])('player'));
+        $page = self::find(new InMemoryMusic(
+            [new Game('1', 'Hades', 10), new Game('2', 'Rust'), new Game('3', 'Celeste')],
+            profile: new ListeningProfile(listened: [self::album('celeste', 'Celeste OST')]),
+        ));
+
+        self::assertSame(['Celeste', 'Hades'], self::names($page));
     }
 
-    /**
-     * @param list<Game>                 $games
-     * @param array<string, list<Album>> $albumsByQuery
-     */
-    private function useCase(array $games, array $albumsByQuery): FindSoundtracksForPlayer
+    public function testItKeepsEveryGameWhenThePlaytimeIsHidden(): void
     {
-        $library = new class($games) implements GameLibrary {
-            public function __construct(private array $games)
-            {
-            }
+        self::assertSame(['Hades', 'Rust'], self::names(self::find(
+            new InMemoryMusic([new Game('1', 'Hades'), new Game('2', 'Rust')]),
+        )));
+    }
 
-            public function gamesOf(string $steamId): array
-            {
-                return $this->games;
-            }
-        };
-        $catalog = new class($albumsByQuery) implements AlbumCatalog {
-            public function __construct(private array $albumsByQuery)
-            {
-            }
+    public function testItOnlySearchesForTheGamesOfThePage(): void
+    {
+        $music = new InMemoryMusic([new Game('1', 'A', 3), new Game('2', 'B', 2), new Game('3', 'C', 1)]);
 
-            public function search(string $query): array
-            {
-                return $this->albumsByQuery[$query] ?? [];
-            }
-        };
+        $first = self::find($music, page: 1, perPage: 2);
+        self::assertSame([['A', 'B'], 3, 2], [self::names($first), $first->total, $first->nextPage]);
+        self::assertSame(['A soundtrack', 'B soundtrack'], $music->searches);
 
-        return new FindSoundtracksForPlayer($library, $catalog, new SoundtrackMatcher());
+        $last = self::find($music, page: 2, perPage: 2);
+        self::assertSame([['C'], 3, null], [self::names($last), $last->total, $last->nextPage]);
+    }
+
+    private static function find(InMemoryMusic $music, int $page = 1, int $perPage = 10): SoundtrackPage
+    {
+        return (new FindSoundtracksForPlayer($music, $music, $music, new SoundtrackMatcher()))('player', $page, $perPage);
+    }
+
+    private static function album(string $id, string $name): Album
+    {
+        return new Album('spotify:album:'.$id, $name, 'https://example.com/'.$id);
+    }
+
+    private static function names(SoundtrackPage $page): array
+    {
+        return array_map(static fn (GameSoundtracks $item): string => $item->game->name, $page->items);
     }
 }

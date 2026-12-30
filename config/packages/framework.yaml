@@ -7,6 +7,9 @@ framework:
         App\Application\Soundtrack\ExternalServiceUnavailable:
             log_level: error
             status_code: 503
+        App\Application\Soundtrack\MusicAccountNotLinked:
+            log_level: info
+            status_code: 409
 
     # Enables session support. Note that the session will ONLY be started if you read or write from it.
     # Remove or comment this section to explicitly disable session support.

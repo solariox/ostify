@@ -29,8 +29,13 @@ final readonly class SteamApi implements GameLibrary, PlayerDirectory
 
         $games = [];
         foreach ($response['games'] ?? [] as $game) {
-            if (isset($game['name'])) {
-                $games[] = new Game($game['name']);
+            if (isset($game['appid'], $game['name'])) {
+                $games[] = new Game(
+                    (string) $game['appid'],
+                    $game['name'],
+                    $game['playtime_forever'] ?? 0,
+                    sprintf('https://cdn.cloudflare.steamstatic.com/steam/apps/%s/header.jpg', $game['appid']),
+                );
             }
         }
 

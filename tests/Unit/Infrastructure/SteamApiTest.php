@@ -19,7 +19,7 @@ final class SteamApiTest extends TestCase
             ['appid' => 504230, 'name' => 'Celeste', 'playtime_forever' => 12, 'some_future_field' => true],
         ]]]));
 
-        self::assertEquals([new Game('Celeste')], $api->gamesOf('1'));
+        self::assertEquals([new Game('504230', 'Celeste', 12, 'https://cdn.cloudflare.steamstatic.com/steam/apps/504230/header.jpg')], $api->gamesOf('1'));
     }
 
     public function testAPrivateLibraryIsEmpty(): void

@@ -23,6 +23,11 @@ doctrine:
                 type: attribute
                 dir: '%kernel.project_dir%/src/Domain'
                 prefix: 'App\Domain'
+            App\Infrastructure\Spotify:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Infrastructure/Spotify'
+                prefix: 'App\Infrastructure\Spotify'
 
 when@test:
     doctrine:

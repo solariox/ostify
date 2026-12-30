@@ -4,7 +4,6 @@ namespace App\Infrastructure\Spotify;
 
 use App\Application\Soundtrack\AlbumCatalog;
 use App\Application\Soundtrack\ExternalServiceUnavailable;
-use App\Domain\Soundtrack\Album;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -30,7 +29,7 @@ final readonly class SpotifyAlbumCatalog implements AlbumCatalog
     public function search(string $query): array
     {
         try {
-            $items = $this->cache->get('spotify.search.'.hash('xxh128', $query), function (ItemInterface $item) use ($query): array {
+            $items = $this->cache->get('spotify.search.v2.'.hash('xxh128', $query), function (ItemInterface $item) use ($query): array {
                 $item->expiresAfter(self::SEARCH_LIFETIME);
 
                 return $this->client->request('GET', self::SEARCH_URL, [
@@ -42,10 +41,7 @@ final readonly class SpotifyAlbumCatalog implements AlbumCatalog
             throw ExternalServiceUnavailable::named('Spotify', $e);
         }
 
-        return array_map(
-            static fn (array $album): Album => new Album($album['name'], $album['external_urls']['spotify'], $album['uri']),
-            array_values(array_filter($items)),
-        );
+        return SpotifyAlbums::fromApi($items);
     }
 
     private function accessToken(): string

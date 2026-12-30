@@ -18,7 +18,7 @@ This is more of a long term goal, but it will help me to keep the code clean and
 It will also help me to keep the code testable and easy to maintain.
 I admit this is a bit overkill for a small project like this, but it's a good opportunity to learn and practice this architecture.
 - `Domain` holds the business rules, in plain PHP: what a game and an album are, and which album is the soundtrack of which game (`SoundtrackMatcher`).
-- `Application` holds the use cases (`FindSoundtracksForPlayer`) and the ports they need (`GameLibrary`, `AlbumCatalog`, `PlayerDirectory`).
+- `Application` holds the use cases (`FindSoundtracksForPlayer`, `DiscoverGames`) and the ports they need (`GameLibrary`, `AlbumCatalog`, `ListeningProfiles`, `MusicLibrary`, `PlayerDirectory`).
 - `Infrastructure` implements the ports with Steam and Spotify, and holds the Steam login, the migrations and the fixtures.
 - `Http` holds thin controllers that call the use cases and answer in JSON.
 - `front/` holds the user interface: a React app built with Vite. It only talks to Symfony through `/api`.
@@ -28,6 +28,9 @@ One accepted exception: `Domain/Auth/User` is both the Doctrine entity and the S
 
 Caddy serves both sides on https://localhost: Symfony answers `/api`, `/steam` and `/logout`, React gets the rest.
 They share the same origin, so the session cookie is enough and there is no CORS to configure.
+
+To link a Spotify account, declare `https://127.0.0.1/spotify/callback` as a redirect URI in the [Spotify dashboard](https://developer.spotify.com/dashboard), and open the app on https://127.0.0.1: Spotify refuses `localhost`.
+Put `STEAM_API_KEY`, `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in `.env.local`.
 
 Run the tests with `docker compose exec php vendor/bin/phpunit` and `docker compose exec node npm test`.
 
@@ -41,17 +44,17 @@ Run the tests with `docker compose exec php vendor/bin/phpunit` and `docker comp
 - [x] can get the list of games from steam
 
 # Spotify parts
-- [ ] can get the list of favorites albums/artists from spotify
-- [ ] check if a soundtrack is already in the library
-- [ ] can add a soundtrack to the library
+- [x] can get the list of favorites albums/artists from spotify
+- [x] check if a soundtrack is already in the library
+- [x] can add a soundtrack to the library
 
 # globals
 - [ ] Don't forget to add tests!!!
 - [ ] front & design improvements
 
 # 2 - Improvement
-- [ ] can be logged into spotify to check if a soundtrack is already in the library
-- [ ] logged into spotify & reverse check if you have a game OST of a game you dont own in your steam library
+- [x] can be logged into spotify to check if a soundtrack is already in the library
+- [x] logged into spotify & reverse check if you have a game OST of a game you dont own in your steam library
 - [ ] Use React for fragments
 - [ ] Find and use a good library for front design (tailwind?)
 - [ ] Use another API for the game part, like Epic, GOG, origin, PSN, Xbox, etc...

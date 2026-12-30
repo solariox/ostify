@@ -1,5 +1,5 @@
 # Everything Symfony does not serve goes to the built React app
-@front not path /api/* /steam/* /logout /bundles/* /.well-known/*
+@front not path /api/* /steam/* /spotify/* /logout /bundles/* /.well-known/*
 handle @front {
 	root * /app/front/dist
 	@built path /assets/*

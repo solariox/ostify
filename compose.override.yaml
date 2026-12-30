@@ -13,6 +13,10 @@ services:
       #  from the bind-mount for better performance by enabling the next line:
       #- /app/vendor
     environment:
+      # Spotify refuses localhost as a redirect URI: use https://127.0.0.1 to link an account
+      SERVER_NAME: ${SERVER_NAME:-localhost, 127.0.0.1}, php:80
+      # Browsers do not name the server when they connect to an IP address
+      CADDY_GLOBAL_OPTIONS: default_sni 127.0.0.1
       MERCURE_EXTRA_DIRECTIVES: playground
       # See https://xdebug.org/docs/all_settings#mode
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"

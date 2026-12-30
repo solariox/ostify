@@ -78,6 +78,7 @@ button,
 
 .games {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -105,7 +106,7 @@ button,
 }
 
 .game li span {
-  flex: 1 1 240px;
+  flex: 1 1 min(240px, 100%);
 }
 
 .error {
@@ -116,4 +117,101 @@ button,
 
 .error p {
   margin: 0 0 12px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.quiet {
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+}
+
+.spotify {
+  margin: 0 0 24px;
+}
+
+p.spotify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+nav a {
+  padding: 4px 0;
+  text-decoration: none;
+}
+
+nav a.active {
+  color: #fff;
+  font-weight: 600;
+  border-bottom: 2px solid #fff;
+}
+
+.game header {
+  display: flex;
+  gap: 16px;
+}
+
+.game header p {
+  margin: 4px 0 0;
+}
+
+.game header img {
+  flex: none;
+  width: 184px;
+  max-width: 35%;
+  height: fit-content;
+  border-radius: 4px;
+}
+
+.game header img.cover {
+  width: 80px;
+}
+
+.game li {
+  align-items: center;
+}
+
+.game li button {
+  padding: 4px 14px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #a9b1cc;
+}
+
+.status.in_library::before {
+  background: #4fd67f;
+}
+
+.status.listened::before {
+  background: #ffd54a;
+}
+
+.status.missing::before {
+  background: #ff8a7a;
 }

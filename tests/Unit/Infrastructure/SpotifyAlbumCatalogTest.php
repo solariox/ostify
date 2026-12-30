@@ -25,7 +25,7 @@ final class SpotifyAlbumCatalogTest extends TestCase
         ]);
         $catalog = $this->catalog($client);
 
-        $expected = [new Album('Celeste OST', 'https://example.com/1', 'spotify:album:1')];
+        $expected = [new Album('spotify:album:1', 'Celeste OST', 'https://example.com/1')];
         self::assertEquals($expected, $catalog->search('celeste'));
         self::assertEquals($expected, $catalog->search('celeste'));
         self::assertSame([], $catalog->search('rust'));

@@ -6,6 +6,7 @@ use App\Domain\Soundtrack\Album;
 use App\Domain\Soundtrack\Game;
 use App\Domain\Soundtrack\SoundtrackMatcher;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 final class SoundtrackMatcherTest extends TestCase
@@ -13,9 +14,9 @@ final class SoundtrackMatcherTest extends TestCase
     #[DataProvider('titles')]
     public function testItRecognizesTheSoundtrackOfAGame(string $game, string $title, bool $expected): void
     {
-        $album = new Album($title, 'https://example.com', 'spotify:album:1');
+        $album = self::album($title);
 
-        self::assertSame($expected ? [$album] : [], (new SoundtrackMatcher())->match(new Game($game), [$album]));
+        self::assertSame($expected ? [$album] : [], (new SoundtrackMatcher())->match(new Game('1', $game), [$album]));
     }
 
     public static function titles(): iterable
@@ -35,5 +36,32 @@ final class SoundtrackMatcherTest extends TestCase
         yield 'soundtrack of another game' => ['Celeste', 'Hollow Knight (Original Soundtrack)', false];
         yield 'game named like the keyword' => ['Score', 'Score', false];
         yield 'nameless game' => ['™', 'Original Soundtrack', false];
+    }
+
+    #[TestWith(['Celeste (Original Soundtrack)', true])]
+    #[TestWith(['Random Access Memories', false])]
+    #[TestWith(['Interstellar (Original Motion Picture Soundtrack)', false])]
+    #[TestWith(['Stranger Things, Season 4 (Original Score from the Netflix Series)', false])]
+    public function testItTellsGameSoundtracksFromTheRest(string $title, bool $expected): void
+    {
+        $album = self::album($title);
+
+        self::assertSame($expected ? [$album] : [], (new SoundtrackMatcher())->soundtracksAmong([$album]));
+    }
+
+    #[TestWith(['Hades (Original Soundtrack)', 'Hades'])]
+    #[TestWith(['Hades: Original Soundtrack', 'Hades'])]
+    #[TestWith(['NieR:Automata - The Official Video Game Soundtrack', 'NieR:Automata'])]
+    #[TestWith(['Celeste OST', 'Celeste'])]
+    #[TestWith(['Pokémon Original Soundtrack, Vol. 2', 'Pokémon'])]
+    #[TestWith(['Original Soundtrack', 'Original Soundtrack'])]
+    public function testItGuessesTheNameOfTheGame(string $title, string $expected): void
+    {
+        self::assertSame($expected, (new SoundtrackMatcher())->guessGameName(self::album($title)));
+    }
+
+    private static function album(string $title): Album
+    {
+        return new Album('spotify:album:1', $title, 'https://example.com');
     }
 }
