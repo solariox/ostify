@@ -10,8 +10,7 @@ class AppFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         UserFactory::createOne([
-            'email' => 'test@test.fr',
-            'password' => 'test',
+            'steamId' => '76561197960287930',
         ]);
 //        $manager->flush();
     }

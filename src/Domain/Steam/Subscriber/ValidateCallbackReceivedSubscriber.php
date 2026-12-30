@@ -5,7 +5,7 @@ namespace App\Domain\Steam\Subscriber;
 use App\Domain\Steam\Event\CallbackReceivedEvent;
 use App\Domain\Steam\Event\PayloadValidEvent;
 use App\Domain\Steam\Exception\InvalidCallbackPayloadException;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 

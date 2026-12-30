@@ -59,10 +59,4 @@ class User implements UserInterface
     {
         $this->steamId = $steamId;
     }
-
-    #[\Deprecated]
-    public function eraseCredentials(): void
-    {
-        // Nothing to erase: authentication is delegated to Steam.
-    }
 }

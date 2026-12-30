@@ -7,7 +7,7 @@ use App\Domain\Steam\Event\AuthenticateUserEvent;
 use App\Domain\Steam\Event\FirstLoginEvent;
 use App\Domain\Steam\SteamService;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class FirstLoginSubscriber implements EventSubscriberInterface

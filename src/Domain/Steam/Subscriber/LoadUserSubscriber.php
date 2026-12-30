@@ -7,7 +7,7 @@ use App\Domain\Steam\Event\AuthenticateUserEvent;
 use App\Domain\Steam\Event\FirstLoginEvent;
 use App\Domain\Steam\Event\PayloadValidEvent;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
