@@ -2,11 +2,10 @@
 
 namespace App\Domain\Auth;
 
-use App\Domain\Steam\DTO\SteamInfoDto;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\UserInterface;
 
-#[ORM\Entity(repositoryClass: UserRepository::class)]
+#[ORM\Entity]
 #[ORM\Table(name: '`user`')]
 class User implements UserInterface
 {

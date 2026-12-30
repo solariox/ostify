@@ -9,27 +9,29 @@
         Logged: {{ app.user.steamId }}
         <a href="{{ path('app_logout') }}">Logout</a>
         <hr>
-        <h2>
-            <img src="{{ steamInfoDto.avatar }}">
-            {{ steamInfoDto.personaname }}
-        </h2>
+        {% if player %}
+            <h2>
+                <img src="{{ player.avatarUrl }}" alt="">
+                {{ player.name }}
+            </h2>
+        {% endif %}
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
 
         <h3>Games</h3>
-        {% for game in games %}
-            <h4>{{ game.name }}</h4>
-            {% if  spotifyData[game.steam_appid] is defined %}
-                Album founds!
-                <ul>
-
-                    {% for album in spotifyData[game.steam_appid].albums.items|slice(0,5) %}
-                        <li>{{ album.name }}
-                            <a  target="_blank" href="{{ album.external_urls.spotify }}"><i class="fa fa-music"></i></a>
-                            <a href="{{ album.uri }}"><i class="fa  fa-brands fa-spotify"></i></a>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
+        {% for result in soundtracks %}
+            <h4>{{ result.game.name }}</h4>
+            <ul>
+                {% for album in result.albums %}
+                    <li>{{ album.name }}
+                        <a target="_blank" href="{{ album.url }}"><i class="fa fa-music"></i></a>
+                        <a href="{{ album.uri }}"><i class="fa fa-brands fa-spotify"></i></a>
+                    </li>
+                {% else %}
+                    <li>No soundtrack found.</li>
+                {% endfor %}
+            </ul>
         {% endfor %}
     {% endif %}
-
 {% endblock %}

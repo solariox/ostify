@@ -2,40 +2,42 @@
 
 namespace App\Http\Controller;
 
+use App\Application\Soundtrack\ExternalServiceUnavailable;
+use App\Application\Soundtrack\FindSoundtracksForPlayer;
+use App\Application\Soundtrack\PlayerDirectory;
 use App\Domain\Auth\User;
-use App\Domain\Spotify\SpotifyWebApi;
-use App\Domain\Steam\SteamService;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 class HomeController extends AbstractController
 {
-    public function __construct(
-        private SteamService $steamService,
-        private SpotifyWebApi $spotifyService,
-    ) {
-    }
-
     #[Route('/', name: 'app_home')]
-    public function index(): Response
-    {
-        /** @var User $user */
+    public function index(
+        PlayerDirectory $players,
+        FindSoundtracksForPlayer $findSoundtracks,
+        LoggerInterface $logger,
+    ): Response {
+        $player = null;
+        $soundtracks = [];
+        $error = null;
+
         $user = $this->getUser();
-        if ($user) {
-            $games = $this->steamService->getAllGamesOfUser($user);
-            $steamInfoDto = $this->steamService->updateUserInfoFromSteam($user);
-            $spotifyData = [];
-            foreach ($games as $game) {
-                $spotifyData[$game->steam_appid] = $this->spotifyService->search($game->name);
+        if ($user instanceof User) {
+            try {
+                $player = $players->find($user->getSteamId());
+                $soundtracks = $findSoundtracks($user->getSteamId());
+            } catch (ExternalServiceUnavailable $e) {
+                $logger->error($e->getMessage(), ['exception' => $e]);
+                $error = $e->getMessage();
             }
         }
 
-
         return $this->render('home/index.html.twig', [
-            'steamInfoDto' => $steamInfoDto ?? null,
-            'games' => $games ?? null,
-            'spotifyData' => $spotifyData ?? null,
+            'player' => $player,
+            'soundtracks' => $soundtracks,
+            'error' => $error,
         ]);
     }
 }

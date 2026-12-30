@@ -2,9 +2,9 @@
 
 namespace App\Http\Controller;
 
-use App\Domain\Steam\DTO\SteamCallbackDto;
-use App\Domain\Steam\Event\CallbackReceivedEvent;
-use App\Domain\Steam\Exception\SteamAuthenticationException;
+use App\Infrastructure\Steam\Authentication\DTO\SteamCallbackDto;
+use App\Infrastructure\Steam\Authentication\Event\CallbackReceivedEvent;
+use App\Infrastructure\Steam\Authentication\Exception\SteamAuthenticationException;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;

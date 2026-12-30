@@ -17,14 +17,16 @@ Code structure is based on hexagonal/clean architecture, inspired by https://git
 This is more of a long term goal, but it will help me to keep the code clean and organized.
 It will also help me to keep the code testable and easy to maintain.
 I admit this is a bit overkill for a small project like this, but it's a good opportunity to learn and practice this architecture.
-- Domain will be the core of the application, it will contain the entities, events, subscribers, and services. 
-  All of this need to be isolated, and it needs to communicate with the application layer only through services.
-  For example, controllers don't need to call repositories directly, they need to call services that will call repositories.
-- Http will be the application layer, it will contain the controllers, Forms, API related stuff, Admin related stuff, and so on.
-- Command will be the command layer, it will contain the commands that can be run from the console.
-- Infrastructure will be the infrastructure layer, it will contain the system related stuff, in opposite to the domain layer that will contain the business logic. 
-  We will have stuffs like fixtures, ORM, Security...
-  
+- `Domain` holds the business rules, in plain PHP: what a game and an album are, and which album is the soundtrack of which game (`SoundtrackMatcher`).
+- `Application` holds the use cases (`FindSoundtracksForPlayer`) and the ports they need (`GameLibrary`, `AlbumCatalog`, `PlayerDirectory`).
+- `Infrastructure` implements the ports with Steam and Spotify, and holds the Steam login, the migrations and the fixtures.
+- `Http` holds thin controllers that call the use cases.
+
+Dependencies only point inwards, which `tests/Unit/ArchitectureTest.php` checks.
+One accepted exception: `Domain/Auth/User` is both the Doctrine entity and the Symfony user.
+
+Run the tests with `docker compose exec php vendor/bin/phpunit`.
+
 ## steps of development (not in order)
 # 1 - Initial POC
 # Steam parts
