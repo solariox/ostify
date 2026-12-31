@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Input;
+namespace App\Infrastructure\Http\Input;
 
 use Symfony\Component\Validator\Constraints as Assert;
 

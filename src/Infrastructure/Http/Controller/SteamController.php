@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controller;
+namespace App\Infrastructure\Http\Controller;
 
 use App\Infrastructure\Steam\Authentication\DTO\SteamCallbackDto;
 use App\Infrastructure\Steam\Authentication\Event\CallbackReceivedEvent;
@@ -26,11 +26,11 @@ class SteamController extends AbstractController
             'openid.identity' => 'http://specs.openid.net/auth/2.0/identifier_select',
             'openid.claimed_id' => 'http://specs.openid.net/auth/2.0/identifier_select',
             'openid.realm' => $request->getSchemeAndHttpHost(),
-            'openid.return_to' => $urlGenerator->generate('app_http_steam_callback', [], UrlGeneratorInterface::ABSOLUTE_URL),
+            'openid.return_to' => $urlGenerator->generate('app_steam_callback', [], UrlGeneratorInterface::ABSOLUTE_URL),
         ]));
     }
 
-    #[Route(path: '/callback')]
+    #[Route(path: '/callback', name: 'app_steam_callback', methods: ['GET'])]
     public function callback(
         #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] SteamCallbackDto $callback,
         EventDispatcherInterface $eventDispatcher,

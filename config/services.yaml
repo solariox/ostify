@@ -23,12 +23,12 @@ services:
             - '../src/Kernel.php'
             - '../src/Infrastructure/Migrations'
             
-    App\Http\Controller\:
-        resource: '../src/Http/Controller'
+    App\Infrastructure\Http\Controller\:
+        resource: '../src/Infrastructure/Http/Controller'
         tags: ['controller.service_arguments']
         
-#    App\Http\Admin\Controller\:
-#        resource: '../src/Http/Admin/Controller'
+#    App\Infrastructure\Http\Admin\Controller\:
+#        resource: '../src/Infrastructure/Http/Admin/Controller'
 #        tags: ['controller.service_arguments']
 
 

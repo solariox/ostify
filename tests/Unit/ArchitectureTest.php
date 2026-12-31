@@ -6,7 +6,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Dependencies point inwards: Http and Infrastructure -> Application -> Domain.
+ * Dependencies point inwards: Infrastructure -> Application -> Domain.
  */
 final class ArchitectureTest extends TestCase
 {

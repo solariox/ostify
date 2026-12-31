@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controller;
+namespace App\Infrastructure\Http\Controller;
 
 use App\Application\Soundtrack\ExternalServiceUnavailable;
 use App\Domain\Auth\User;

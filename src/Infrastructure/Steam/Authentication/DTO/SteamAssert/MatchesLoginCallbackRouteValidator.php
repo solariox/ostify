@@ -26,7 +26,7 @@ class MatchesLoginCallbackRouteValidator extends ConstraintValidator
             return;
         }
 
-        $expected = $this->urlGenerator->generate('app_http_steam_callback', [], UrlGeneratorInterface::ABSOLUTE_URL);
+        $expected = $this->urlGenerator->generate('app_steam_callback', [], UrlGeneratorInterface::ABSOLUTE_URL);
         if ($expected !== $value) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ url }}', (string) $value)

@@ -1,13 +1,13 @@
 controllers:
-    resource: ../src/Http/Controller/
+    resource: ../src/Infrastructure/Http/Controller/
     type: attribute
 #admin_controllers:
 #    name_prefix: admin_
 #    prefix: '%admin_prefix%'
-#    resource: ../src/Http/Admin/Controller/
+#    resource: ../src/Infrastructure/Http/Admin/Controller/
 #    type: attribute
 #api_controllers:
 #    name_prefix: api_
 #    prefix: /api
-#    resource: ../../src/Http/Api/Controller/
+#    resource: ../../src/Infrastructure/Http/Api/Controller/
 #    type: attribute

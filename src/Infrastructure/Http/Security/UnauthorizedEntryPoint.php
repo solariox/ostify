@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Security;
+namespace App\Infrastructure\Http\Security;
 
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;

@@ -20,7 +20,7 @@ security:
                 login_path: /login
                 check_path: /login
                 enable_csrf: true
-            entry_point: App\Http\Security\UnauthorizedEntryPoint
+            entry_point: App\Infrastructure\Http\Security\UnauthorizedEntryPoint
             logout:
                 path: /logout
                 target: /

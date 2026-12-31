@@ -19,8 +19,7 @@ It will also help me to keep the code testable and easy to maintain.
 I admit this is a bit overkill for a small project like this, but it's a good opportunity to learn and practice this architecture.
 - `Domain` holds the business rules, in plain PHP: what a game and an album are, and which album is the soundtrack of which game (`SoundtrackMatcher`).
 - `Application` holds the use cases (`FindSoundtracksForPlayer`, `DiscoverGames`) and the ports they need (`GameLibrary`, `AlbumCatalog`, `ListeningProfiles`, `MusicLibrary`, `PlayerDirectory`).
-- `Infrastructure` implements the ports with Steam and Spotify, and holds the Steam login, the migrations and the fixtures.
-- `Http` holds thin controllers that call the use cases and answer in JSON.
+- `Infrastructure` implements the ports with Steam and Spotify, and holds the Steam login, the migrations and the fixtures. `Infrastructure/Http` holds thin controllers that call the use cases and answer in JSON.
 - `front/` holds the user interface: a React app built with Vite. It only talks to Symfony through `/api`.
 
 Dependencies only point inwards, which `tests/Unit/ArchitectureTest.php` checks.

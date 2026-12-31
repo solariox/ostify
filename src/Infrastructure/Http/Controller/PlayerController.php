@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Http\Controller;
+namespace App\Infrastructure\Http\Controller;
 
 use App\Application\Soundtrack\DiscoverGames;
 use App\Application\Soundtrack\FindSoundtracksForPlayer;
 use App\Application\Soundtrack\MusicLibrary;
 use App\Application\Soundtrack\PlayerDirectory;
 use App\Domain\Auth\User;
-use App\Http\Input\SaveAlbumsInput;
+use App\Infrastructure\Http\Input\SaveAlbumsInput;
 use App\Infrastructure\Spotify\Account\SpotifyAccounts;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
