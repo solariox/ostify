@@ -225,35 +225,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         services?: list<scalar|Param|null>,
  *     }>,
  * }
- * @psalm-type TranslationConfig = bool|array{
- *     enabled?: bool|Param, // Resolved at compile time // Default: true
- *     fallbacks?: Param|string|list<scalar|Param|null>,
- *     logging?: bool|Param, // Resolved at compile time // Default: false
- *     formatter?: scalar|Param|null, // Resolved at compile time // Default: "translator.formatter.default"
- *     cache_dir?: scalar|Param|null, // Default: "%kernel.cache_dir%/translations"
- *     default_path?: scalar|Param|null, // The default path used to load translations. // Resolved at compile time // Default: "%kernel.project_dir%/translations"
- *     paths?: list<scalar|Param|null>,
- *     pseudo_localization?: bool|array{
- *         enabled?: bool|Param, // Resolved at compile time // Default: false
- *         accents?: bool|Param, // Default: true
- *         expansion_factor?: float|Param, // Default: 1.0
- *         brackets?: bool|Param, // Default: true
- *         parse_html?: bool|Param, // Default: false
- *         localizable_html_attributes?: list<scalar|Param|null>,
- *     },
- *     providers?: array<array{ // Default: []
- *         dsn?: scalar|Param|null,
- *         domains?: array<scalar|Param|null>,
- *         locales?: list<scalar|Param|null>,
- *     }>,
- *     globals?: array<Param|int|string|array{ // Default: []
- *         value?: mixed,
- *         message?: string|Param,
- *         parameters?: array<scalar|Param|null>,
- *         domain?: string|Param,
- *         ...<string, mixed>
- *     }>,
- * }
  * @psalm-type TypeInfoConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     aliases?: array<scalar|Param|null>,
@@ -270,15 +241,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type PropertyInfoConfig = bool|array{ // Property info configuration
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     with_constructor_extractor?: bool|Param, // Registers the constructor extractor. // Resolved at compile time // Default: true
- * }
- * @psalm-type UidConfig = bool|array{
- *     enabled?: bool|Param, // Resolved at compile time // Default: true
- *     default_uuid_version?: 7|6|4|1|Param, // Default: 7
- *     name_based_uuid_version?: 5|3|Param, // Default: 5
- *     name_based_uuid_namespace?: scalar|Param|null,
- *     time_based_uuid_version?: 7|6|1|Param, // Default: 7
- *     time_based_uuid_node?: scalar|Param|null,
- *     uuid47_secret?: scalar|Param|null, // A high-entropy secret used by the "uuid47_transformer" service. Defaults to the "kernel.secret" parameter; the service is not registered when neither is defined. // Default: null
  * }
  * @psalm-type AssetMapperConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
@@ -441,7 +403,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         cookie_name?: scalar|Param|null, // The name of the cookie to use when using stateless protection. // Default: "csrf-token"
  *     },
  *     form?: bool|array{ // Form configuration
- *         enabled?: bool|Param, // Resolved at compile time // Default: true
+ *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *         csrf_protection?: bool|array{
  *             enabled?: scalar|Param|null, // Resolved at compile time // Default: null
  *             token_id?: scalar|Param|null, // Default: null
@@ -494,7 +456,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     router?: RouterConfig,
  *     assets?: AssetConfig,
  *     asset_mapper?: AssetMapperConfig,
- *     translator?: TranslationConfig,
+ *     translator?: mixed,
  *     validation?: ValidationConfig,
  *     serializer?: SerializerConfig,
  *     property_access?: PropertyAccessConfig,
@@ -510,7 +472,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     mailer?: mixed,
  *     notifier?: mixed,
  *     rate_limiter?: mixed,
- *     uid?: UidConfig,
+ *     uid?: mixed,
  *     html_sanitizer?: mixed,
  *     webhook?: mixed,
  *     remote_event?: mixed,
@@ -1491,7 +1453,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *     },
  *     html?: bool|array{
- *         enabled?: bool|Param, // Resolved at compile time // Default: true
+ *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *     },
  *     markdown?: bool|array{
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
@@ -1548,17 +1510,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     dump_destination?: scalar|Param|null, // A stream URL where dumps should be written to. // Resolved at compile time // Default: null
  *     theme?: "dark"|"light"|Param, // Changes the color of the dump() output when rendered directly on the templating. "dark" (default) or "light". // Default: "dark"
  * }
- * @psalm-type TwigComponentConfig = array{
- *     defaults?: array<Param|string|array{ // Default: []
- *         template_directory?: scalar|Param|null, // Default: "components"
- *         name_prefix?: scalar|Param|null, // Default: ""
- *     }>,
- *     anonymous_template_directory?: scalar|Param|null, // Defaults to `components`
- *     profiler?: bool|array{ // Enables the profiler for Twig Component
- *         enabled?: bool|Param, // Default: "%kernel.debug%"
- *         collect_components?: bool|Param, // Collect components instances // Default: true
- *     },
- * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1568,11 +1519,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     asset?: AssetConfig,
  *     serializer?: SerializerConfig,
  *     validation?: ValidationConfig,
- *     translation?: TranslationConfig,
  *     type_info?: TypeInfoConfig,
  *     property_access?: PropertyAccessConfig,
  *     property_info?: PropertyInfoConfig,
- *     uid?: UidConfig,
  *     asset_mapper?: AssetMapperConfig,
  *     http_client?: HttpClientConfig,
  *     framework?: FrameworkConfig,
@@ -1581,7 +1530,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     doctrine?: DoctrineConfig,
  *     doctrine_migrations?: DoctrineMigrationsConfig,
  *     twig_extra?: TwigExtraConfig,
- *     twig_component?: TwigComponentConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1591,11 +1539,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         asset?: AssetConfig,
  *         serializer?: SerializerConfig,
  *         validation?: ValidationConfig,
- *         translation?: TranslationConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
- *         uid?: UidConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
@@ -1608,7 +1554,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         twig_extra?: TwigExtraConfig,
  *         web_profiler?: WebProfilerConfig,
  *         debug?: DebugConfig,
- *         twig_component?: TwigComponentConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1619,11 +1564,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         asset?: AssetConfig,
  *         serializer?: SerializerConfig,
  *         validation?: ValidationConfig,
- *         translation?: TranslationConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
- *         uid?: UidConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
@@ -1632,7 +1575,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         doctrine?: DoctrineConfig,
  *         doctrine_migrations?: DoctrineMigrationsConfig,
  *         twig_extra?: TwigExtraConfig,
- *         twig_component?: TwigComponentConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1643,11 +1585,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         asset?: AssetConfig,
  *         serializer?: SerializerConfig,
  *         validation?: ValidationConfig,
- *         translation?: TranslationConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
- *         uid?: UidConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
@@ -1658,7 +1598,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         doctrine_migrations?: DoctrineMigrationsConfig,
  *         twig_extra?: TwigExtraConfig,
  *         web_profiler?: WebProfilerConfig,
- *         twig_component?: TwigComponentConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,

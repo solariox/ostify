@@ -2849,7 +2849,7 @@
                                 "properties": {
                                     "enabled": {
                                         "$ref": "#/$defs/types/boolean",
-                                        "default": true
+                                        "default": false
                                     },
                                     "csrf_protection": {
                                         "anyOf": [
@@ -2905,7 +2905,7 @@
                             }
                         ],
                         "default": {
-                            "enabled": true,
+                            "enabled": false,
                             "csrf_protection": {
                                 "enabled": null,
                                 "token_id": null,
@@ -3364,7 +3364,7 @@
                         "$ref": "#/$defs/nodes/asset_mapper"
                     },
                     "translator": {
-                        "$ref": "#/$defs/nodes/translation"
+                        "$ref": "#/$defs/types/variable"
                     },
                     "validation": {
                         "$ref": "#/$defs/nodes/validation"
@@ -3412,7 +3412,7 @@
                         "$ref": "#/$defs/types/variable"
                     },
                     "uid": {
-                        "$ref": "#/$defs/nodes/uid"
+                        "$ref": "#/$defs/types/variable"
                     },
                     "html_sanitizer": {
                         "$ref": "#/$defs/types/variable"
@@ -8849,285 +8849,6 @@
                     "named_serializers": []
                 }
             },
-            "translation": {
-                "anyOf": [
-                    {
-                        "$ref": "#/$defs/types/object_null",
-                        "properties": {
-                            "enabled": {
-                                "$ref": "#/$defs/types/boolean",
-                                "default": true
-                            },
-                            "fallbacks": {
-                                "anyOf": [
-                                    {
-                                        "$ref": "#/$defs/types/array_null_or_true",
-                                        "items": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/object_null_or_true",
-                                        "additionalProperties": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        }
-                                    },
-                                    {
-                                        "type": [
-                                            "string"
-                                        ]
-                                    }
-                                ],
-                                "description": "Defaults to the value of \"default_locale\"."
-                            },
-                            "logging": {
-                                "$ref": "#/$defs/types/boolean",
-                                "default": false
-                            },
-                            "formatter": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "translator.formatter.default"
-                            },
-                            "cache_dir": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "%kernel.cache_dir%/translations"
-                            },
-                            "default_path": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": "%kernel.project_dir%/translations",
-                                "description": "The default path used to load translations."
-                            },
-                            "paths": {
-                                "anyOf": [
-                                    {
-                                        "$ref": "#/$defs/types/array_null_or_true",
-                                        "items": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        }
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/object_null_or_true",
-                                        "additionalProperties": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        }
-                                    }
-                                ]
-                            },
-                            "pseudo_localization": {
-                                "anyOf": [
-                                    {
-                                        "$ref": "#/$defs/types/object_null",
-                                        "properties": {
-                                            "enabled": {
-                                                "$ref": "#/$defs/types/boolean",
-                                                "default": false
-                                            },
-                                            "accents": {
-                                                "$ref": "#/$defs/types/boolean",
-                                                "default": true
-                                            },
-                                            "expansion_factor": {
-                                                "$ref": "#/$defs/types/number",
-                                                "minimum": 1,
-                                                "default": 1
-                                            },
-                                            "brackets": {
-                                                "$ref": "#/$defs/types/boolean",
-                                                "default": true
-                                            },
-                                            "parse_html": {
-                                                "$ref": "#/$defs/types/boolean",
-                                                "default": false
-                                            },
-                                            "localizable_html_attributes": {
-                                                "anyOf": [
-                                                    {
-                                                        "$ref": "#/$defs/types/array_null_or_true",
-                                                        "items": {
-                                                            "$ref": "#/$defs/types/scalar"
-                                                        }
-                                                    },
-                                                    {
-                                                        "$ref": "#/$defs/types/object_null_or_true",
-                                                        "additionalProperties": {
-                                                            "$ref": "#/$defs/types/scalar"
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        "patternProperties": {
-                                            "^localizable_html_attribute$": {
-                                                "anyOf": [
-                                                    {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    {
-                                                        "$ref": "#/$defs/types/array_null_or_true",
-                                                        "items": {
-                                                            "$ref": "#/$defs/types/scalar"
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        },
-                                        "additionalProperties": false
-                                    },
-                                    {
-                                        "type": [
-                                            "boolean"
-                                        ]
-                                    }
-                                ],
-                                "default": {
-                                    "enabled": false,
-                                    "accents": true,
-                                    "expansion_factor": 1,
-                                    "brackets": true,
-                                    "parse_html": false,
-                                    "localizable_html_attributes": []
-                                }
-                            },
-                            "providers": {
-                                "$ref": "#/$defs/types/object_null_or_true",
-                                "additionalProperties": {
-                                    "$ref": "#/$defs/types/object_null_or_true",
-                                    "properties": {
-                                        "dsn": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        },
-                                        "domains": {
-                                            "$ref": "#/$defs/types/object_null_or_true",
-                                            "additionalProperties": {
-                                                "$ref": "#/$defs/types/scalar"
-                                            }
-                                        },
-                                        "locales": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/types/array_null_or_true",
-                                                    "items": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    }
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/types/object_null_or_true",
-                                                    "additionalProperties": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    }
-                                                }
-                                            ],
-                                            "description": "If not set, all locales listed under framework.enabled_locales are used."
-                                        }
-                                    },
-                                    "patternProperties": {
-                                        "^domain$": {
-                                            "$ref": "#/$defs/types/variable"
-                                        },
-                                        "^locale$": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/types/array_null_or_true",
-                                                    "items": {
-                                                        "$ref": "#/$defs/types/scalar"
-                                                    },
-                                                    "description": "If not set, all locales listed under framework.enabled_locales are used."
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    "additionalProperties": false
-                                },
-                                "description": "Translation providers you can read/write your translations from."
-                            },
-                            "globals": {
-                                "$ref": "#/$defs/types/object_null_or_true",
-                                "additionalProperties": {
-                                    "$ref": "#/$defs/types/variable"
-                                },
-                                "description": "Global parameters.",
-                                "examples": [
-                                    {
-                                        "app_version": 3.14
-                                    }
-                                ]
-                            }
-                        },
-                        "patternProperties": {
-                            "^fallback$": {
-                                "anyOf": [
-                                    {
-                                        "$ref": "#/$defs/types/scalar"
-                                    },
-                                    {
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/types/array_null_or_true",
-                                                "items": {
-                                                    "$ref": "#/$defs/types/scalar"
-                                                }
-                                            },
-                                            {
-                                                "type": [
-                                                    "string"
-                                                ]
-                                            }
-                                        ],
-                                        "description": "Defaults to the value of \"default_locale\"."
-                                    }
-                                ]
-                            },
-                            "^path$": {
-                                "anyOf": [
-                                    {
-                                        "$ref": "#/$defs/types/scalar"
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/array_null_or_true",
-                                        "items": {
-                                            "$ref": "#/$defs/types/scalar"
-                                        }
-                                    }
-                                ]
-                            },
-                            "^provider$": {
-                                "$ref": "#/$defs/types/variable"
-                            },
-                            "^global$": {
-                                "$ref": "#/$defs/types/variable"
-                            }
-                        },
-                        "additionalProperties": false
-                    },
-                    {
-                        "type": [
-                            "boolean"
-                        ]
-                    }
-                ],
-                "default": {
-                    "enabled": true,
-                    "fallbacks": [],
-                    "logging": false,
-                    "formatter": "translator.formatter.default",
-                    "cache_dir": "%kernel.cache_dir%/translations",
-                    "default_path": "%kernel.project_dir%/translations",
-                    "paths": [],
-                    "pseudo_localization": {
-                        "enabled": false,
-                        "accents": true,
-                        "expansion_factor": 1,
-                        "brackets": true,
-                        "parse_html": false,
-                        "localizable_html_attributes": []
-                    },
-                    "providers": [],
-                    "globals": []
-                }
-            },
             "twig": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -9340,71 +9061,6 @@
                 },
                 "additionalProperties": false
             },
-            "twig_component": {
-                "$ref": "#/$defs/types/object_null_or_true",
-                "properties": {
-                    "defaults": {
-                        "$ref": "#/$defs/types/object_null_or_true",
-                        "additionalProperties": {
-                            "anyOf": [
-                                {
-                                    "$ref": "#/$defs/types/object_null_or_true",
-                                    "properties": {
-                                        "template_directory": {
-                                            "$ref": "#/$defs/types/scalar",
-                                            "default": "components"
-                                        },
-                                        "name_prefix": {
-                                            "$ref": "#/$defs/types/scalar",
-                                            "default": ""
-                                        }
-                                    },
-                                    "additionalProperties": false
-                                },
-                                {
-                                    "type": [
-                                        "string"
-                                    ]
-                                }
-                            ]
-                        }
-                    },
-                    "anonymous_template_directory": {
-                        "$ref": "#/$defs/types/scalar",
-                        "description": "Defaults to `components`"
-                    },
-                    "profiler": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/types/object_null",
-                                "properties": {
-                                    "enabled": {
-                                        "$ref": "#/$defs/types/boolean",
-                                        "default": "%kernel.debug%"
-                                    },
-                                    "collect_components": {
-                                        "$ref": "#/$defs/types/boolean",
-                                        "default": true,
-                                        "description": "Collect components instances"
-                                    }
-                                },
-                                "additionalProperties": false
-                            },
-                            {
-                                "type": [
-                                    "boolean"
-                                ]
-                            }
-                        ],
-                        "default": {
-                            "enabled": "%kernel.debug%",
-                            "collect_components": true
-                        },
-                        "description": "Enables the profiler for Twig Component"
-                    }
-                },
-                "additionalProperties": false
-            },
             "twig_extra": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -9459,7 +9115,7 @@
                                 "properties": {
                                     "enabled": {
                                         "$ref": "#/$defs/types/boolean",
-                                        "default": true
+                                        "default": false
                                     }
                                 },
                                 "additionalProperties": false
@@ -9471,7 +9127,7 @@
                             }
                         ],
                         "default": {
-                            "enabled": true
+                            "enabled": false
                         }
                     },
                     "markdown": {
@@ -9733,88 +9389,6 @@
                 "default": {
                     "enabled": true,
                     "aliases": []
-                }
-            },
-            "uid": {
-                "anyOf": [
-                    {
-                        "$ref": "#/$defs/types/object_null",
-                        "properties": {
-                            "enabled": {
-                                "$ref": "#/$defs/types/boolean",
-                                "default": true
-                            },
-                            "default_uuid_version": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            7,
-                                            6,
-                                            4,
-                                            1
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": 7
-                            },
-                            "name_based_uuid_version": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            5,
-                                            3
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": 5
-                            },
-                            "name_based_uuid_namespace": {
-                                "$ref": "#/$defs/types/scalar"
-                            },
-                            "time_based_uuid_version": {
-                                "anyOf": [
-                                    {
-                                        "enum": [
-                                            7,
-                                            6,
-                                            1
-                                        ]
-                                    },
-                                    {
-                                        "$ref": "#/$defs/types/param"
-                                    }
-                                ],
-                                "default": 7
-                            },
-                            "time_based_uuid_node": {
-                                "$ref": "#/$defs/types/scalar"
-                            },
-                            "uuid47_secret": {
-                                "$ref": "#/$defs/types/scalar",
-                                "default": null,
-                                "description": "A high-entropy secret used by the \"uuid47_transformer\" service. Defaults to the \"kernel.secret\" parameter; the service is not registered when neither is defined."
-                            }
-                        },
-                        "additionalProperties": false
-                    },
-                    {
-                        "type": [
-                            "boolean"
-                        ]
-                    }
-                ],
-                "default": {
-                    "enabled": true,
-                    "default_uuid_version": 7,
-                    "name_based_uuid_version": 5,
-                    "time_based_uuid_version": 7,
-                    "uuid47_secret": null
                 }
             },
             "validation": {
@@ -10482,23 +10056,14 @@
         "serializer": {
             "$ref": "#/$defs/nodes/serializer"
         },
-        "translation": {
-            "$ref": "#/$defs/nodes/translation"
-        },
         "twig": {
             "$ref": "#/$defs/nodes/twig"
-        },
-        "twig_component": {
-            "$ref": "#/$defs/nodes/twig_component"
         },
         "twig_extra": {
             "$ref": "#/$defs/nodes/twig_extra"
         },
         "type_info": {
             "$ref": "#/$defs/nodes/type_info"
-        },
-        "uid": {
-            "$ref": "#/$defs/nodes/uid"
         },
         "validation": {
             "$ref": "#/$defs/nodes/validation"
@@ -10551,23 +10116,14 @@
                     "$ref": "#/$defs/nodes/serializer"
                 },
                 "services": true,
-                "translation": {
-                    "$ref": "#/$defs/nodes/translation"
-                },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
-                },
-                "twig_component": {
-                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
-                },
-                "uid": {
-                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
@@ -10623,23 +10179,14 @@
                     "$ref": "#/$defs/nodes/serializer"
                 },
                 "services": true,
-                "translation": {
-                    "$ref": "#/$defs/nodes/translation"
-                },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
-                },
-                "twig_component": {
-                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
-                },
-                "uid": {
-                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"
@@ -10694,23 +10241,14 @@
                 "serializer": {
                     "$ref": "#/$defs/nodes/serializer"
                 },
-                "translation": {
-                    "$ref": "#/$defs/nodes/translation"
-                },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
-                },
-                "twig_component": {
-                    "$ref": "#/$defs/nodes/twig_component"
                 },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
-                },
-                "uid": {
-                    "$ref": "#/$defs/nodes/uid"
                 },
                 "validation": {
                     "$ref": "#/$defs/nodes/validation"

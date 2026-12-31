@@ -47,15 +47,6 @@
             "migrations/.gitignore"
         ]
     },
-    "easycorp/easyadmin-bundle": {
-        "version": "4.8",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "3.0",
-            "ref": "b131e6cbfe1b898a508987851963fff485986285"
-        }
-    },
     "phpunit/phpunit": {
         "version": "13.5",
         "recipe": {
@@ -120,18 +111,6 @@
         },
         "files": [
             ".env"
-        ]
-    },
-    "symfony/form": {
-        "version": "8.2",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "8.2",
-            "ref": "3432a58fba173e2c80d9e86b50fdd9598fef1335"
-        },
-        "files": [
-            "config/packages/form.yaml"
         ]
     },
     "symfony/framework-bundle": {
@@ -209,19 +188,6 @@
             "config/packages/csrf_protection.yaml"
         ]
     },
-    "symfony/translation": {
-        "version": "7.0",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "6.3",
-            "ref": "64fe617084223633e1dedf9112935d8c95410d3e"
-        },
-        "files": [
-            "config/packages/translation.yaml",
-            "translations/.gitignore"
-        ]
-    },
     "symfony/twig-bundle": {
         "version": "7.0",
         "recipe": {
@@ -233,30 +199,6 @@
         "files": [
             "config/packages/twig.yaml",
             "templates/base.html.twig"
-        ]
-    },
-    "symfony/uid": {
-        "version": "7.0",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "6.2",
-            "ref": "d294ad4add3e15d7eb1bae0221588ca89b38e558"
-        },
-        "files": [
-            "config/packages/uid.yaml"
-        ]
-    },
-    "symfony/ux-twig-component": {
-        "version": "3.9",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "3.7",
-            "ref": "af61a81b21d465338222750204f815b87f94df62"
-        },
-        "files": [
-            "config/packages/twig_component.yaml"
         ]
     },
     "symfony/validator": {
