@@ -6,6 +6,8 @@ use App\Application\Soundtrack\AlbumCatalog;
 use App\Application\Soundtrack\GameLibrary;
 use App\Application\Soundtrack\ListeningProfiles;
 use App\Application\Soundtrack\MusicAccountNotLinked;
+use App\Domain\Soundtrack\Album;
+use App\Domain\Soundtrack\Game;
 use App\Domain\Soundtrack\ListeningProfile;
 
 /**
@@ -16,6 +18,10 @@ final class InMemoryMusic implements GameLibrary, AlbumCatalog, ListeningProfile
     /** @var list<string> */
     public array $searches = [];
 
+    /**
+     * @param list<Game>  $games
+     * @param list<Album> $catalog
+     */
     public function __construct(
         private array $games = [],
         private array $catalog = [],

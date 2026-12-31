@@ -2,7 +2,6 @@
 
 namespace App\Infrastructure\Steam\Authentication\DTO;
 
-use App\Infrastructure\Steam\Authentication\DTO\SteamAssert;
 use Symfony\Component\Validator\Constraints as Assert;
 
 class SteamCallbackDto
@@ -40,14 +39,12 @@ class SteamCallbackDto
         public string $openid_signed,
 
         #[Assert\NotBlank]
-        public        $openid_sig,
-    )
-    {
+        public string $openid_sig,
+    ) {
     }
 
     public function getCommunityId(): string
     {
         return str_replace('https://steamcommunity.com/openid/id/', '', $this->openid_identity);
     }
-
 }

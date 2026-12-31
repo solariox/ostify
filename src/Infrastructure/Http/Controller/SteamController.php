@@ -5,7 +5,6 @@ namespace App\Infrastructure\Http\Controller;
 use App\Infrastructure\Steam\Authentication\DTO\SteamCallbackDto;
 use App\Infrastructure\Steam\Authentication\Event\CallbackReceivedEvent;
 use App\Infrastructure\Steam\Authentication\Exception\SteamAuthenticationException;
-use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -13,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 #[Route('/steam')]
 class SteamController extends AbstractController

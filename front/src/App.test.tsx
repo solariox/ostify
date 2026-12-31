@@ -12,7 +12,12 @@ type Answer = { status?: number; body?: unknown }
 const player: Player = { steamId: '1', name: 'Gordon', avatarUrl: null, spotifyLinked: true }
 
 function soundtrack(name: string, status: SoundtrackStatus): GameSoundtracks {
-  const album = { uri: `spotify:album:${name}`, name: `${name} OST`, url: `https://example.com/${name}`, imageUrl: null }
+  const album = {
+    uri: `spotify:album:${name}`,
+    name: `${name} OST`,
+    url: `https://example.com/${name}`,
+    imageUrl: null,
+  }
 
   return {
     game: { id: name, name, playtimeMinutes: 90, imageUrl: null },
@@ -33,7 +38,7 @@ function renderApp(answers: Record<string, Answer>, url = '/') {
     const answer = answers[method === 'GET' ? input : `${method} ${input}`]
     if (!answer) throw new Error(`Unexpected call to ${method} ${input}`)
     if (method !== 'GET') {
-      calls.push({ method, url: input, body: init.body ? JSON.parse(String(init.body)) : undefined })
+      calls.push({ method, url: input, body: typeof init.body === 'string' ? JSON.parse(init.body) : undefined })
     }
     const status = answer.status ?? 200
     return new Response(status === 204 ? null : JSON.stringify(answer.body ?? {}), { status })
@@ -71,7 +76,9 @@ describe('my games', () => {
   it('shows the soundtracks of each game', async () => {
     renderApp({
       '/api/me': { body: player },
-      '/api/me/soundtracks?page=1': { body: page([soundtrack('Celeste', 'in_library'), soundtrack('Rust', 'not_found')]) },
+      '/api/me/soundtracks?page=1': {
+        body: page([soundtrack('Celeste', 'in_library'), soundtrack('Rust', 'not_found')]),
+      },
     })
 
     expect(await screen.findByRole('heading', { name: 'Celeste' })).toBeInTheDocument()

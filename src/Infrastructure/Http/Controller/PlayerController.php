@@ -27,7 +27,7 @@ class PlayerController extends AbstractController
 
         return $this->json([
             'steamId' => $user->getSteamId(),
-            'name' => $player?->name ?? $user->getSteamId(),
+            'name' => $player->name ?? $user->getSteamId(),
             'avatarUrl' => $player?->avatarUrl,
             'spotifyLinked' => $spotifyAccounts->isLinked($user->getSteamId()),
         ]);

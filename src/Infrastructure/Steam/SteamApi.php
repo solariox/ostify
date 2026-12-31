@@ -49,6 +49,11 @@ final readonly class SteamApi implements GameLibrary, PlayerDirectory
         return null === $player ? null : new Player($player['personaname'] ?? $steamId, $player['avatar'] ?? '');
     }
 
+    /**
+     * @param array<string, string|int> $query
+     *
+     * @return array<string, mixed>
+     */
     private function get(string $path, array $query): array
     {
         try {

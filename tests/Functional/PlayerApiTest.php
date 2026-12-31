@@ -93,6 +93,7 @@ final class PlayerApiTest extends WebTestCase
 
         self::assertResponseRedirects('/');
         $account = self::getContainer()->get(EntityManagerInterface::class)->find(SpotifyAccount::class, $this->user->getSteamId());
+        self::assertInstanceOf(SpotifyAccount::class, $account);
         self::assertNotSame('refresh', $account->encryptedRefreshToken);
         self::assertTrue($this->getJson('/api/me')['spotifyLinked']);
         self::assertSame('listened', $this->getJson('/api/me/soundtracks')['items'][0]['status']);
@@ -139,6 +140,9 @@ final class PlayerApiTest extends WebTestCase
         self::assertFalse($this->getJson('/api/me')['spotifyLinked']);
     }
 
+    /**
+     * @param list<string> $uris
+     */
     #[TestWith([[]])]
     #[TestWith([['spotify:track:0000000000000000000000']])]
     #[TestWith([['spotify:album:short,spotify:album:other']])]
@@ -161,25 +165,28 @@ final class PlayerApiTest extends WebTestCase
         $this->client->request('GET', '/api/me/soundtracks');
 
         self::assertResponseStatusCodeSame(503);
-        self::assertJson($this->client->getResponse()->getContent());
+        self::assertJson((string) $this->client->getResponse()->getContent());
     }
 
     private function linkSpotify(string $callback = 'code=code&state={state}'): void
     {
         $this->client->request('GET', '/spotify/login');
-        $location = $this->client->getResponse()->headers->get('Location');
+        $location = (string) $this->client->getResponse()->headers->get('Location');
         self::assertStringStartsWith('https://accounts.spotify.com/authorize?', $location);
-        parse_str(parse_url($location, \PHP_URL_QUERY), $query);
+        parse_str((string) parse_url($location, \PHP_URL_QUERY), $query);
         self::assertSame('http://localhost/spotify/callback', $query['redirect_uri']);
 
         $this->client->request('GET', '/spotify/callback?'.str_replace('{state}', $query['state'], $callback));
     }
 
+    /**
+     * @return array<mixed>
+     */
     private function getJson(string $url): array
     {
         $this->client->request('GET', $url);
         self::assertResponseIsSuccessful();
 
-        return json_decode($this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
+        return json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
     }
 }

@@ -19,6 +19,9 @@ final class SoundtrackMatcherTest extends TestCase
         self::assertSame($expected ? [$album] : [], (new SoundtrackMatcher())->match(new Game('1', $game), [$album]));
     }
 
+    /**
+     * @return iterable<string, array{string, string, bool}>
+     */
     public static function titles(): iterable
     {
         yield 'usual title' => ['Hollow Knight', 'Hollow Knight (Original Soundtrack)', true];

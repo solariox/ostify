@@ -10,6 +10,9 @@ use PHPUnit\Framework\TestCase;
  */
 final class ArchitectureTest extends TestCase
 {
+    /**
+     * @param list<string> $allowed
+     */
     #[DataProvider('layers')]
     public function testALayerOnlyImportsWhatItMayKnow(string $directory, array $allowed): void
     {
@@ -17,7 +20,7 @@ final class ArchitectureTest extends TestCase
         self::assertNotEmpty($files);
 
         foreach ($files as $file) {
-            preg_match_all('/^use (?:function |const )?([^;]+);/m', file_get_contents($file), $imports);
+            preg_match_all('/^use (?:function |const )?([^;]+);/m', (string) file_get_contents($file), $imports);
             foreach ($imports[1] as $import) {
                 self::assertTrue(
                     array_any($allowed, static fn (string $prefix): bool => str_starts_with($import, $prefix)),
@@ -27,6 +30,9 @@ final class ArchitectureTest extends TestCase
         }
     }
 
+    /**
+     * @return iterable<string, array{string, list<string>}>
+     */
     public static function layers(): iterable
     {
         yield 'domain' => ['Domain/Soundtrack', ['App\Domain\Soundtrack\\']];

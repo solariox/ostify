@@ -31,7 +31,12 @@ They share the same origin, so the session cookie is enough and there is no CORS
 To link a Spotify account, declare `https://127.0.0.1/spotify/callback` as a redirect URI in the [Spotify dashboard](https://developer.spotify.com/dashboard), and open the app on https://127.0.0.1: Spotify refuses `localhost`.
 Put `STEAM_API_KEY`, `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in `.env.local`.
 
-Run the tests with `docker compose exec php vendor/bin/phpunit` and `docker compose exec node npm test`.
+Before pushing, run the same checks as the CI:
+
+- `docker compose exec php composer check`: code style (PHP-CS-Fixer), static analysis (PHPStan) and tests (PHPUnit)
+- `docker compose exec node npm run check`: formatting (Prettier), lint (Oxlint), types and tests (Vitest)
+
+`composer cs:fix` and `npm run format` fix the code style for you.
 
 ## steps of development (not in order)
 # 1 - Initial POC

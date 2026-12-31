@@ -45,6 +45,12 @@ jobs:
         name: Check HTTPS reachability
         run: curl -vk -o /dev/null https://localhost
       -
+        name: Check the code style
+        run: docker compose exec -T php composer cs
+      -
+        name: Run PHPStan
+        run: docker compose exec -T php composer stan
+      -
         name: Create test database
         run: docker compose exec -T php bin/console -e test doctrine:database:create
       -
@@ -76,6 +82,12 @@ jobs:
       -
         name: Install dependencies
         run: npm ci
+      -
+        name: Check the formatting
+        run: npm run format:check
+      -
+        name: Lint
+        run: npm run lint
       -
         name: Run tests
         run: npm test

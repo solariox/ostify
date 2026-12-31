@@ -54,8 +54,8 @@ final class SoundtrackMatcher
     public function guessGameName(Album $album): string
     {
         $word = '(?:ost|soundtracks?|score|bande originale)';
-        $name = preg_replace('/\s*[(\[][^)\]]*\b'.$word.'\b[^)\]]*[)\]].*$/iu', '', $album->name);
-        $name = preg_replace('/[\s:|,–—-]*\b(?:(?:the|official|original|complete|video|game)\s+)*'.$word.'\b.*$/iu', '', $name);
+        $name = preg_replace('/\s*[(\[][^)\]]*\b'.$word.'\b[^)\]]*[)\]].*$/iu', '', $album->name) ?? '';
+        $name = preg_replace('/[\s:|,–—-]*\b(?:(?:the|official|original|complete|video|game)\s+)*'.$word.'\b.*$/iu', '', $name) ?? '';
 
         return '' === trim($name) ? $album->name : trim($name);
     }
@@ -71,7 +71,7 @@ final class SoundtrackMatcher
 
         // "Portal" must not match "Portal 2 Soundtrack"
         $name = sprintf('/(?<!\S)%s(?!\S)(?! %s(?!\S))/u', preg_quote($gameName, '/'), self::SEQUEL_NUMBER);
-        $rest = preg_replace($name, '', $title, 1, $found);
+        $rest = preg_replace($name, '', $title, 1, $found) ?? '';
 
         // The soundtrack word is looked for outside the name: a game may be called "Score"
         return 1 === $found && 1 === preg_match(self::SOUNDTRACK_WORDS, $rest);
@@ -81,6 +81,6 @@ final class SoundtrackMatcher
     {
         $text = str_replace(['™', '®', '©', "'", '’'], '', mb_strtolower($text));
 
-        return trim(preg_replace('/[^\p{L}\p{N}]+/u', ' ', $text));
+        return trim(preg_replace('/[^\p{L}\p{N}]+/u', ' ', $text) ?? '');
     }
 }

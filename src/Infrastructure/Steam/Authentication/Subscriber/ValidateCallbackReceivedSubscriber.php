@@ -5,17 +5,17 @@ namespace App\Infrastructure\Steam\Authentication\Subscriber;
 use App\Infrastructure\Steam\Authentication\Event\CallbackReceivedEvent;
 use App\Infrastructure\Steam\Authentication\Event\PayloadValidEvent;
 use App\Infrastructure\Steam\Authentication\Exception\InvalidCallbackPayloadException;
-use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class ValidateCallbackReceivedSubscriber implements EventSubscriberInterface
 {
-    const STEAM_VALIDATION_URL = 'https://steamcommunity.com/openid/login';
+    public const STEAM_VALIDATION_URL = 'https://steamcommunity.com/openid/login';
 
     public function __construct(
         private HttpClientInterface $client,
-        private EventDispatcherInterface $eventDispatcher
+        private EventDispatcherInterface $eventDispatcher,
     ) {
     }
 
@@ -23,8 +23,8 @@ class ValidateCallbackReceivedSubscriber implements EventSubscriberInterface
     {
         return [
             CallbackReceivedEvent::NAME => [
-                ['onCallbackReceived', 10]
-            ]
+                ['onCallbackReceived', 10],
+            ],
         ];
     }
 
@@ -37,7 +37,7 @@ class ValidateCallbackReceivedSubscriber implements EventSubscriberInterface
             'POST',
             self::STEAM_VALIDATION_URL,
             [
-                'body' => (array) $callback
+                'body' => (array) $callback,
             ]
         );
 
@@ -48,4 +48,3 @@ class ValidateCallbackReceivedSubscriber implements EventSubscriberInterface
         $this->eventDispatcher->dispatch(new PayloadValidEvent($callback->getCommunityId()), PayloadValidEvent::NAME);
     }
 }
-

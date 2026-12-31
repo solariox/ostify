@@ -64,6 +64,9 @@ final class SteamLoginTest extends WebTestCase
         self::assertNull($this->loggedInSteamId());
     }
 
+    /**
+     * @return iterable<string, array{string}>
+     */
     public static function foreignReturnUrls(): iterable
     {
         yield 'another host' => ['https://evil.example/steam/callback'];
@@ -75,9 +78,9 @@ final class SteamLoginTest extends WebTestCase
     {
         $this->client->request('GET', '/steam/login');
 
-        $location = $this->client->getResponse()->headers->get('Location');
+        $location = (string) $this->client->getResponse()->headers->get('Location');
         self::assertStringStartsWith('https://steamcommunity.com/openid/login?', $location);
-        parse_str(parse_url($location, PHP_URL_QUERY), $query);
+        parse_str((string) parse_url($location, \PHP_URL_QUERY), $query);
         self::assertSame('http://localhost/steam/callback', $query['openid_return_to']);
     }
 
@@ -91,6 +94,9 @@ final class SteamLoginTest extends WebTestCase
         self::assertNull($this->loggedInSteamId());
     }
 
+    /**
+     * @param array<string, string> $overrides
+     */
     private function returnFromSteam(array $overrides = []): void
     {
         $this->client->request('GET', '/steam/callback?'.http_build_query($overrides + [

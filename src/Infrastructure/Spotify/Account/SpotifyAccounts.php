@@ -113,6 +113,11 @@ final readonly class SpotifyAccounts
         }
     }
 
+    /**
+     * @param array<string, string> $body
+     *
+     * @return array<string, mixed>
+     */
     private function requestToken(#[\SensitiveParameter] array $body): array
     {
         return $this->client->request('POST', self::URL.'/api/token', [

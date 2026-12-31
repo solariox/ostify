@@ -12,6 +12,5 @@ class AppFixtures extends Fixture
         UserFactory::createOne([
             'steamId' => '76561197960287930',
         ]);
-//        $manager->flush();
     }
 }

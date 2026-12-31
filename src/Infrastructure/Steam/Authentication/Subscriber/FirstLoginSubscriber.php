@@ -7,8 +7,8 @@ use App\Infrastructure\Steam\Authentication\Event\AuthenticateUserEvent;
 use App\Infrastructure\Steam\Authentication\Event\FirstLoginEvent;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 class FirstLoginSubscriber implements EventSubscriberInterface
 {
@@ -19,9 +19,6 @@ class FirstLoginSubscriber implements EventSubscriberInterface
     ) {
     }
 
-    /**
-     * @inheritDoc
-     */
     public static function getSubscribedEvents(): array
     {
         return [
@@ -29,12 +26,9 @@ class FirstLoginSubscriber implements EventSubscriberInterface
         ];
     }
 
-    public function onFirstLogin(FirstLoginEvent $event)
+    public function onFirstLogin(FirstLoginEvent $event): void
     {
-        $communityId = $event->getCommunityId();
-
-        $user = new User();
-        $user->setSteamId($communityId);
+        $user = new User($event->getCommunityId());
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 

@@ -28,10 +28,13 @@ final class FakeExternalApis
         self::$savedUris = [];
     }
 
+    /**
+     * @param array<string, mixed> $options
+     */
     public function __invoke(string $method, string $url, array $options): ResponseInterface
     {
         $path = strtok($url, '?');
-        parse_str(parse_url($url, \PHP_URL_QUERY) ?? '', $query);
+        parse_str((string) parse_url($url, \PHP_URL_QUERY), $query);
         $body = $options['body'] ?? '';
         parse_str(is_string($body) ? $body : '', $form);
 
@@ -61,11 +64,14 @@ final class FakeExternalApis
             'GET https://api.spotify.com/v1/me/top/tracks' => new JsonMockResponse(['items' => [
                 ['album' => self::album(self::HADES, 'Hades (Original Soundtrack)')],
             ]]),
-            'PUT https://api.spotify.com/v1/me/library' => self::save($query['uris']),
+            'PUT https://api.spotify.com/v1/me/library' => self::save($query),
             default => throw new \LogicException(sprintf('Unexpected HTTP call in tests: %s %s', $method, $url)),
         };
     }
 
+    /**
+     * @param array<mixed> $form
+     */
     private static function token(array $form): MockResponse
     {
         if ('refresh_token' === $form['grant_type'] && (self::$spotifyAccessRevoked || 'refresh' !== $form['refresh_token'])) {
@@ -76,18 +82,31 @@ final class FakeExternalApis
             + ('authorization_code' === $form['grant_type'] ? ['refresh_token' => 'refresh'] : []));
     }
 
-    private static function save(string $uris): MockResponse
+    /**
+     * @param array<mixed> $query
+     */
+    private static function save(array $query): MockResponse
     {
+        $uris = $query['uris'] ?? null;
+        if (!is_string($uris)) {
+            throw new \LogicException('Spotify needs the URIs to save.');
+        }
         self::$savedUris = [...self::$savedUris, ...explode(',', $uris)];
 
         return new MockResponse();
     }
 
+    /**
+     * @param array<string, string> $names
+     */
     private static function albums(array $names): MockResponse
     {
         return new JsonMockResponse(['albums' => ['items' => array_map(self::album(...), array_keys($names), $names)]]);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private static function album(string $uri, string $name): array
     {
         return [

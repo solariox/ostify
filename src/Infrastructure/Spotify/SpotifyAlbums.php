@@ -7,7 +7,7 @@ use App\Domain\Soundtrack\Album;
 final class SpotifyAlbums
 {
     /**
-     * @param iterable<array|null> $albums as Spotify gives them
+     * @param iterable<array<string, mixed>|null> $albums as Spotify gives them
      *
      * @return list<Album> without duplicates
      */

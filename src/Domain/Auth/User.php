@@ -14,11 +14,22 @@ class User implements UserInterface
     #[ORM\Column]
     private ?int $id = null;
 
+    /** @var list<string> */
     #[ORM\Column]
     private array $roles = [];
 
+    /** @var non-empty-string */
     #[ORM\Column(unique: true)]
-    private ?string $steamId = null;
+    private string $steamId;
+
+    public function __construct(string $steamId)
+    {
+        if ('' === $steamId) {
+            throw new \InvalidArgumentException('A user needs a Steam ID.');
+        }
+
+        $this->steamId = $steamId;
+    }
 
     public function getId(): ?int
     {
@@ -27,11 +38,13 @@ class User implements UserInterface
 
     public function getUserIdentifier(): string
     {
-        return (string) $this->steamId;
+        return $this->steamId;
     }
 
     /**
      * @see UserInterface
+     *
+     * @return list<string>
      */
     public function getRoles(): array
     {
@@ -39,9 +52,12 @@ class User implements UserInterface
         // guarantee every user at least has ROLE_USER
         $roles[] = 'ROLE_USER';
 
-        return array_unique($roles);
+        return array_values(array_unique($roles));
     }
 
+    /**
+     * @param list<string> $roles
+     */
     public function setRoles(array $roles): static
     {
         $this->roles = $roles;
@@ -49,13 +65,8 @@ class User implements UserInterface
         return $this;
     }
 
-    public function getSteamId(): ?string
+    public function getSteamId(): string
     {
         return $this->steamId;
-    }
-
-    public function setSteamId(?string $steamId): void
-    {
-        $this->steamId = $steamId;
     }
 }

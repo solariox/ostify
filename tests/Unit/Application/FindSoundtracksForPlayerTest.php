@@ -87,6 +87,9 @@ final class FindSoundtracksForPlayerTest extends TestCase
         return new Album('spotify:album:'.$id, $name, 'https://example.com/'.$id);
     }
 
+    /**
+     * @return list<string>
+     */
     private static function names(SoundtrackPage $page): array
     {
         return array_map(static fn (GameSoundtracks $item): string => $item->game->name, $page->items);
