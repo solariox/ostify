@@ -1,0 +1,29 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+}
+
+.brand {
+  font-family: 'Pixelify Sans Variable', system-ui, sans-serif;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.account a {
+  color: var(--shade);
+}
+
+@media (max-width: 720px) {
+  .account {
+    margin-left: 0;
+  }
+}

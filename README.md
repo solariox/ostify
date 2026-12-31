@@ -22,6 +22,13 @@ I admit this is a bit overkill for a small project like this, but it's a good op
 - `Infrastructure` implements the ports with Steam and Spotify, and holds the Steam login, the migrations and the fixtures. `Infrastructure/Http` holds thin controllers that call the use cases and answer in JSON.
 - `front/` holds the user interface: a React app built with Vite. It only talks to Symfony through `/api`.
 
+The components of `front/src/components` follow Atomic Design. Each level only uses the ones before it, which Oxlint checks:
+
+- `atoms`: the smallest pieces, such as `Button` or `Cover`
+- `molecules`: a few atoms with one job, such as `Row` or `AlbumRow`
+- `organisms`: whole parts of a page, such as `GameRow`. Only they and the pages call the API
+- `templates`: the layout of the pages, without their content
+
 Dependencies only point inwards, which `tests/Unit/ArchitectureTest.php` checks.
 One accepted exception: `Domain/Auth/User` is both the Doctrine entity and the Symfony user.
 
@@ -66,7 +73,6 @@ Before pushing, run the same checks as the CI:
 - [ ] Use another API for the initial login part. Maybe keycloak,  Google, Facebook, Twitter, etc...
 - [ ] Add social features, like sharing playlists, following other users, etc...
 - [ ] Add a recommendation system, based on the games you play, the music you listen to, the games you own, etc...
-
 
 ## Question
 - What should be the main way to register into the app? Using steam, or using a custom account? allow multiple id providers ?

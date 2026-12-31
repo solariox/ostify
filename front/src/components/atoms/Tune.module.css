@@ -1,0 +1,28 @@
+.tune {
+  display: block;
+  width: 100%;
+  height: auto;
+  shape-rendering: crispEdges;
+}
+
+.grid {
+  fill: var(--light);
+}
+
+/* Played once, from left to right */
+.notes {
+  fill: var(--ink);
+  animation: play 2400ms steps(64, end) backwards;
+}
+
+@keyframes play {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes {
+    animation: none;
+  }
+}

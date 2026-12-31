@@ -1,8 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router'
-import { RequirePlayer } from './components/RequirePlayer'
 import { DiscoverPage } from './pages/DiscoverPage'
 import { LoginPage } from './pages/LoginPage'
 import { SoundtracksPage } from './pages/SoundtracksPage'
+import { RequirePlayer } from './routing/RequirePlayer'
 
 export function App() {
   return (

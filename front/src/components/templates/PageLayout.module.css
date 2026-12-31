@@ -1,0 +1,8 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 64px);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px clamp(20px, 5vw, 40px) 80px;
+}

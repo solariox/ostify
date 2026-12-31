@@ -82,13 +82,13 @@ describe('my games', () => {
     })
 
     expect(await screen.findByRole('heading', { name: 'Celeste' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Gordon' })).toBeInTheDocument()
-    expect(screen.getByText('In your library')).toBeInTheDocument()
+    expect(screen.getByText('Gordon')).toBeInTheDocument()
+    expect(screen.getByText(/^In your library/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Celeste OST on the web player' })).toHaveAttribute(
       'href',
       'https://example.com/Celeste',
     )
-    expect(screen.getByText('No soundtrack found')).toBeInTheDocument()
+    expect(screen.getByText(/^No soundtrack found/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Add/ })).not.toBeInTheDocument()
   })
 
@@ -104,7 +104,7 @@ describe('my games', () => {
     answers['/api/me/soundtracks?page=1'] = { body: page([soundtrack('Celeste', 'in_library')]) }
     await userEvent.click(button)
 
-    expect(await screen.findByText('In your library')).toBeInTheDocument()
+    expect(await screen.findByText(/^In your library/)).toBeInTheDocument()
     expect(calls).toEqual([{ method: 'POST', url: '/api/me/library', body: { uris: ['spotify:album:Celeste'] } }])
   })
 
@@ -122,7 +122,7 @@ describe('my games', () => {
       'POST /api/me/library': { status: 204 },
     })
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add the 2 missing soundtracks below' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Add the 2 missing soundtracks' }))
 
     expect(calls[0]?.body).toEqual({ uris: ['spotify:album:Celeste', 'spotify:album:Portal'] })
   })

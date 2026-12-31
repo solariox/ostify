@@ -1,0 +1,21 @@
+.facts {
+  color: var(--shade);
+}
+
+.albums {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more summary {
+  width: fit-content;
+  color: var(--shade);
+  cursor: pointer;
+}
+
+.more ul {
+  margin-top: 12px;
+}

@@ -1,0 +1,50 @@
+.cover {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--light);
+}
+
+.picture,
+.torn,
+.color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bands shifted sideways, like a damaged screen */
+.torn {
+  transform: translateX(-10px);
+  clip-path: polygon(
+    0 14%,
+    100% 14%,
+    100% 24%,
+    0 24%,
+    0 47%,
+    100% 47%,
+    100% 52%,
+    0 52%,
+    0 71%,
+    100% 71%,
+    100% 86%,
+    0 86%
+  );
+}
+
+/* The colors come in line by line once the soundtrack is added */
+.color {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 900ms steps(18, end);
+}
+
+.owned .color {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color {
+    transition: none;
+  }
+}

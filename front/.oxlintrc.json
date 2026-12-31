@@ -16,8 +16,89 @@
     "import/no-unassigned-import": [
       "error",
       {
-        "allow": ["**/*.css", "@testing-library/jest-dom/vitest"]
+        "allow": ["**/*.css", "@fontsource-variable/*", "@testing-library/jest-dom/vitest"]
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/components/atoms/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/molecules/*", "**/organisms/*", "**/templates/*", "**/pages/*", "**/routing/*"],
+                "message": "A component only uses the levels below it: atoms < molecules < organisms < templates < pages."
+              },
+              {
+                "group": ["**/api/*"],
+                "allowTypeImports": true,
+                "message": "Only organisms and pages call the API: receive the data as props."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/molecules/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/organisms/*", "**/templates/*", "**/pages/*", "**/routing/*"],
+                "message": "A component only uses the levels below it: atoms < molecules < organisms < templates < pages."
+              },
+              {
+                "group": ["**/api/*"],
+                "allowTypeImports": true,
+                "message": "Only organisms and pages call the API: receive the data as props."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/organisms/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/templates/*", "**/pages/*", "**/routing/*"],
+                "message": "A component only uses the levels below it: atoms < molecules < organisms < templates < pages."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/templates/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/pages/*", "**/routing/*"],
+                "message": "A component only uses the levels below it: atoms < molecules < organisms < templates < pages."
+              },
+              {
+                "group": ["**/api/*"],
+                "allowTypeImports": true,
+                "message": "Only organisms and pages call the API: receive the data as props."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

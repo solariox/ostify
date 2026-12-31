@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: 48px;
+  min-height: 100svh;
+  padding: clamp(32px, 9vh, 96px) clamp(20px, 7vw, 96px) clamp(24px, 6vh, 64px);
+  overflow: hidden;
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  max-width: 40rem;
+}
+
+/* The grid runs off the right edge: the tune goes on */
+.tune {
+  width: max(112%, 860px);
+}

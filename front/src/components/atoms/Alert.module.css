@@ -1,0 +1,4 @@
+.alert {
+  color: var(--button);
+  font-weight: 600;
+}

@@ -1,0 +1,15 @@
+.navigation {
+  display: flex;
+  gap: 24px;
+}
+
+.link {
+  padding: 4px 0;
+  color: var(--shade);
+  text-decoration: none;
+}
+
+.active {
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+}

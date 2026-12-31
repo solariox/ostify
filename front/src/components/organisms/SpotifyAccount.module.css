@@ -1,0 +1,13 @@
+.unlinked {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  max-width: 60ch;
+}
+
+.linked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--shade);
+}

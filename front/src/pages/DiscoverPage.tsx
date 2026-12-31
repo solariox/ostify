@@ -1,7 +1,9 @@
 import { useDiscoveries } from '../api/player'
-import { AlbumLinks } from '../components/AlbumLinks'
-import { ErrorMessage } from '../components/ErrorMessage'
-import { usePlayerContext } from '../usePlayerContext'
+import { Loading } from '../components/atoms/Loading'
+import { ErrorMessage } from '../components/molecules/ErrorMessage'
+import { DiscoveryRow } from '../components/organisms/DiscoveryRow'
+import { ListLayout } from '../components/templates/ListLayout'
+import { usePlayerContext } from '../routing/usePlayerContext'
 
 export function DiscoverPage() {
   const { spotifyLinked } = usePlayerContext()
@@ -12,7 +14,7 @@ export function DiscoverPage() {
   }
 
   if (isPending) {
-    return <p aria-busy="true">Looking for games…</p>
+    return <Loading>Looking for games…</Loading>
   }
 
   if (!discoveries) {
@@ -24,30 +26,13 @@ export function DiscoverPage() {
   }
 
   return (
-    <section className="games">
-      <p>You like the music of these games, but they are not in your Steam library.</p>
-      {discoveries.map(({ gameName, album }) => (
-        <article className="game" key={album.uri}>
-          <header>
-            {album.imageUrl && <img className="cover" src={album.imageUrl} alt="" loading="lazy" />}
-            <div>
-              <h2>{gameName}</h2>
-              <p>{album.name}</p>
-            </div>
-          </header>
-          <p className="links">
-            <a
-              href={`https://store.steampowered.com/search/?term=${encodeURIComponent(gameName)}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Search ${gameName} on Steam`}
-            >
-              Search on Steam
-            </a>
-            <AlbumLinks album={album} />
-          </p>
-        </article>
+    <ListLayout
+      title="Games to discover"
+      lead="You like the music of these games, but they are not in your Steam library."
+    >
+      {discoveries.map((discovery) => (
+        <DiscoveryRow key={discovery.album.uri} {...discovery} />
       ))}
-    </section>
+    </ListLayout>
   )
 }

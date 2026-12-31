@@ -1,16 +1,21 @@
-import { Navigate, NavLink, Outlet } from 'react-router'
+import { Navigate, Outlet } from 'react-router'
 import { ApiError } from '../api/client'
 import { usePlayer } from '../api/player'
-import { ErrorMessage } from './ErrorMessage'
-import { PlayerHeader } from './PlayerHeader'
-import { SpotifyAccount } from './SpotifyAccount'
+import { Loading } from '../components/atoms/Loading'
+import { ErrorMessage } from '../components/molecules/ErrorMessage'
+import { PageLayout } from '../components/templates/PageLayout'
+import { PlayerLayout } from '../components/templates/PlayerLayout'
 
 /** Shows the nested route to logged-in players, and sends the others to the login page. */
 export function RequirePlayer() {
   const { data: player, error, isPending, refetch } = usePlayer()
 
   if (isPending) {
-    return <main aria-busy="true">Loading…</main>
+    return (
+      <PageLayout>
+        <Loading>Loading…</Loading>
+      </PageLayout>
+    )
   }
 
   if (error instanceof ApiError && error.status === 401) {
@@ -19,21 +24,15 @@ export function RequirePlayer() {
 
   if (!player) {
     return (
-      <main>
+      <PageLayout>
         <ErrorMessage onRetry={refetch}>Your Steam profile could not be loaded.</ErrorMessage>
-      </main>
+      </PageLayout>
     )
   }
 
   return (
-    <main>
-      <PlayerHeader player={player} />
-      <SpotifyAccount linked={player.spotifyLinked} />
-      <nav>
-        <NavLink to="/">My games</NavLink>
-        <NavLink to="/discover">Games to discover</NavLink>
-      </nav>
+    <PlayerLayout player={player}>
       <Outlet context={player} />
-    </main>
+    </PlayerLayout>
   )
 }

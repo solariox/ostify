@@ -1,0 +1,73 @@
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 0;
+  background: var(--ink);
+  color: var(--screen);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: var(--pixels);
+}
+
+.button:hover:enabled,
+a.button:hover {
+  background: var(--shade);
+}
+
+.button:active:enabled,
+a.button:active {
+  transform: translateY(2px);
+}
+
+/* Drawn inside, as the cut corners would hide it */
+.button:focus-visible {
+  outline-color: var(--screen);
+  outline-offset: -7px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.add {
+  background: var(--button);
+  color: #fff;
+}
+
+.add:hover:enabled {
+  background: #6f0f38;
+}
+
+.quiet,
+.quiet:hover:enabled {
+  padding: 0;
+  background: none;
+  color: var(--shade);
+  font-weight: 400;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  clip-path: none;
+}
+
+.quietAdd {
+  composes: quiet;
+}
+
+.quietAdd,
+.quietAdd:hover:enabled {
+  color: var(--button);
+  font-weight: 650;
+}
+
+.quiet:hover:enabled {
+  text-decoration-thickness: 3px;
+}
+
+.quiet:focus-visible {
+  outline-color: var(--button);
+  outline-offset: 3px;
+}

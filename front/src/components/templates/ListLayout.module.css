@@ -1,0 +1,19 @@
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.lead {
+  max-width: 60ch;
+  color: var(--shade);
+}
+
+.footer {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 4px solid var(--ink);
+}
